@@ -26,9 +26,12 @@ class _MyHomePageState extends State<MyHomePage> {
               floating: true,
               expandedHeight: 150.0,
               flexibleSpace: FlexibleSpaceBar(
-                collapseMode: CollapseMode.pin,
                 titlePadding: EdgeInsets.only(left: 12),
-                title: Text("All Notes", style: Theme.of(context).textTheme.headlineLarge,),
+                title: Column(
+                  children: [
+                    Text("All Notes", style: Theme.of(context).textTheme.headlineLarge,),
+                  ],
+                ),
               ),
               automaticallyImplyLeading: false,
               actions: [
@@ -41,6 +44,17 @@ class _MyHomePageState extends State<MyHomePage> {
                   icon: Icon(FeatherIcons.settings)
                 )
               ],
+            ),
+            SliverToBoxAdapter(
+              child: SearchBar(
+                hintText: "Search",
+                controller: TextEditingController(),
+                onTap: (){},
+                trailing: [
+                  IconButton(onPressed: (){}, icon: Icon(FeatherIcons.search)),
+                  IconButton(onPressed: (){}, icon: Icon(Icons.clear_outlined)),
+                ],
+              ),
             ),
             SliverList.separated(
               separatorBuilder: (context, index) => Divider(),

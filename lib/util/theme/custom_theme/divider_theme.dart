@@ -6,7 +6,7 @@ class PDividerTheme {
   PDividerTheme._();
 
   static DividerThemeData lightDivider = DividerThemeData(
-    color: PColorConstants.blackShade54,
+    color: PColorConstants.blackShade12,
     thickness: PSizeConstants.dividerThickness,
   );
 
